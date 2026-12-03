@@ -1,14 +1,227 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>SolyMix Blog | Free Patterns & Project Guides</title>
-<meta name="description" content="Free laser cut and leather craft patterns with step-by-step project guides from SolyMix.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://solymix.com/blog/">
-</head><body style="font-family:Georgia,serif;max-width:720px;margin:auto;padding:16px;line-height:1.6">
-<h1>SolyMix Blog</h1>
-<p>Free patterns and step-by-step project guides for laser cutting and leather craft.</p>
-<ul>
-<li><a href="https://solymix.com/blog/khatam-star-coaster-pattern-free/">Laser Cut a Khatam Star Coaster (Free SVG + DXF + PDF)</a></li>
-</ul>
-<p><a href="https://solymix.com/">Back to SolyMix</a></p>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SolyMix Blog | Free Patterns & Project Guides</title>
+  <meta name="description" content="Free laser cut and leather craft patterns with step-by-step project guides from SolyMix.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://solymix.com/blog/">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-warm: #F3ECE2;
+      --ink: #1F1712;
+      --muted: #5C4F45;
+      --cognac: #9A5B2F;
+      --cognac-dark: #7B4520;
+      --brass: #C5964C;
+      --sage: #2F5238;
+      --border: #E5D9C8;
+      --gold: #F0C987;
+      --gold-btn: #E0A858;
+      --gold-btn-hover: #EDB86C;
+      --tag-laser-bg: #E8F1EB;
+      --tag-bundle-bg: #FBF0DC;
+      --tag-bundle-ink: #8A5A10;
+      --img-placeholder: #E9E2D5;
+      --shadow: 0 10px 30px rgba(31, 23, 18, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cognac), var(--ink));
+      color: #FAF6F0;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--cognac);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(154, 91, 47, 0.24);
+    }
+    .btn-primary:hover {
+      background: var(--cognac-dark);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-warm);
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    main h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      line-height: 1.12;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    main h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 34px 0 10px;
+    }
+    main p {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+    main ul, main ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+    main li { margin-bottom: 8px; }
+    main a {
+      color: var(--cognac);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    main a:hover { color: var(--cognac-dark); }
+    .intro { color: var(--muted); }
+
+    .post-list { list-style: none; padding-left: 0; margin: 26px 0; }
+    .post-list li {
+      margin: 0;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-list a { font-size: 1.08rem; text-decoration: none; }
+    .post-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .social-links a:hover { color: var(--cognac); }
+    footer a {
+      color: inherit;
+      text-decoration: none;
+    }
+    footer div:last-child a { text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 600px) {
+      header { padding: 16px; }
+      .nav-actions .btn-secondary { display: none; }
+      main { padding: 28px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://solymix.com/" class="brand">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">SolyMix</span>
+    </a>
+    <div class="nav-actions">
+      <a href="https://solymix.com/#free-pattern" class="btn btn-secondary">Free Patterns</a>
+      <a href="https://solymix.etsy.com" target="_blank" rel="noopener" class="btn btn-primary">Browse All 136+ Patterns &rarr;</a>
+    </div>
+  </header>
+  <main>
+    <h1>SolyMix Blog</h1>
+    <p class="intro">Free patterns and step-by-step project guides for laser cutting and leather craft.</p>
+    <ul class="post-list">
+      <li><a href="https://solymix.com/blog/khatam-star-coaster-pattern-free/">Laser Cut a Khatam Star Coaster (Free SVG + DXF + PDF)</a></li>
+    </ul>
+    <p><a href="https://solymix.com/">Back to SolyMix</a></p>
+  </main>
+  <footer>
+    <div class="social-links">
+      <a href="https://solymix.etsy.com" target="_blank" rel="noopener">Etsy Shop (Share &amp; Save)</a>
+      <span>&bull;</span>
+      <a href="https://www.pinterest.com/leatherandlaserlab/" target="_blank" rel="noopener">Pinterest (Leather &amp; Laser Lab)</a>
+      <span>&bull;</span>
+      <a href="https://www.youtube.com/@leatherandlaserlab" target="_blank" rel="noopener">YouTube (Leather &amp; Laser Lab)</a>
+      <span>&bull;</span>
+      <a href="https://www.reddit.com/user/SolyMixStudio" target="_blank" rel="noopener">Reddit (u/SolyMixStudio)</a>
+    </div>
+    <div>&copy; 2026 SolyMix &mdash; Damietta, Egypt &middot; <a href="mailto:hello@solymix.com">hello@solymix.com</a> &middot; <a href="/privacy/">Privacy Policy</a></div>
+  </footer>
+</body>
+</html>
