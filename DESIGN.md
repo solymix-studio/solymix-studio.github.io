@@ -2,7 +2,7 @@
 
 Working rules for every page we build: solymix.com, the blog, landing pages, and any future surface. Derived from the pages already live, not invented. When a new page needs a decision this file does not cover, copy the nearest live pattern and add the rule here.
 
-Last updated: 2026-12-03 (second pass: blog brought onto the system, landing token fixes applied). Source of truth for what exists: `index.html` (landing), `/blog/` pages.
+Last updated: 2026-12-03 (third pass: mobile header/footer breakpoint rules). Source of truth for what exists: `index.html` (landing), `/blog/` pages.
 
 ## 1. Brand feel
 
@@ -86,6 +86,7 @@ Rules:
 - Radius scale: 10px inputs and small controls, 12px stat items, 14px channel cards and image tops, 16px standard cards, 22px hero/lead blocks, 999px pills and buttons.
 - Shadows: cards use `0 10px 30px rgba(31, 23, 18, 0.06)`; lead blocks use `0 18px 40px rgba(31, 23, 18, 0.16)`; primary button shadow `0 6px 18px rgba(154, 91, 47, 0.24)`. No other shadows.
 - Motion: `transform 0.15-0.18s ease` hovers only. Cards lift `translateY(-3px)`, buttons `translateY(-1px)`. No other animation.
+- Mobile (600px and below): the header wraps to two rows, brand on the first row and both nav buttons sharing the second row at 0.8rem with `white-space: nowrap`. Footer channel links stack vertically and the bullet separators are hidden. Never hide a nav button on mobile.
 
 ## 5. Components
 
