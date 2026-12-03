@@ -332,18 +332,12 @@
     btn.disabled = true;
     btn.textContent = 'Sending\u2026';
     fail.hidden = true;
-    fetch(ENDPOINT + '?email=' + encodeURIComponent(email), { mode: 'no-cors' })
-      .then(function () {
-        form.hidden = true;
-        note.hidden = true;
-        fail.hidden = true;
-        success.hidden = false;
-      })
-      .catch(function () {
-        btn.disabled = false;
-        btn.textContent = 'Send Me the Free Kit \u2192';
-        fail.hidden = false;
-      });
+    // Show the download right away; the list request finishes in the background.
+    try { fetch(ENDPOINT + '?email=' + encodeURIComponent(email), { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
+    form.hidden = true;
+    note.hidden = true;
+    fail.hidden = true;
+    success.hidden = false;
   }
   form.addEventListener('submit', function (ev) { ev.preventDefault(); submitGift(); });
   document.getElementById('gift-retry').addEventListener('click', function (ev) { ev.preventDefault(); fail.hidden = true; submitGift(); });
