@@ -182,7 +182,8 @@
       color: inherit;
       text-decoration: none;
     }
-    footer div:last-child a { text-decoration: underline; text-underline-offset: 3px; }
+    footer div:not(.social-links):not(.tm-note) a { text-decoration: underline; text-underline-offset: 3px; }
+    .tm-note { margin-top: 10px; font-size: 0.78rem; }
 
     @media (max-width: 900px) {
       .social-links { flex-direction: column; gap: 10px; }
@@ -342,6 +343,7 @@
       <a href="https://www.reddit.com/user/SolyMixStudio" target="_blank" rel="noopener">Reddit (u/SolyMixStudio)</a>
     </div>
     <div>&copy; 2026 SolyMix &mdash; Damietta, Egypt &middot; <a href="mailto:hello@solymix.com">hello@solymix.com</a> &middot; <a href="/privacy/">Privacy Policy</a></div>
+    <div class="tm-note">Etsy is a trademark of Etsy, Inc. This site is not created or endorsed by Etsy, Inc.</div>
   </footer>
 </body>
 </html>
