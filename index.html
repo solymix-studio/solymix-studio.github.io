@@ -501,10 +501,13 @@
     }
     @media (max-width: 600px) {
       .grid { grid-template-columns: 1fr; }
-      header { padding: 16px; }
-      .nav-actions .btn-secondary { display: none; }
+      header { padding: 16px; flex-wrap: wrap; row-gap: 12px; }
+      .nav-actions { width: 100%; }
+      .nav-actions .btn { flex: 1; padding: 10px 8px; font-size: 0.8rem; white-space: nowrap; }
       .hero { padding: 28px 16px 24px; }
       .section { padding: 0 16px; }
+      .social-links { flex-direction: column; gap: 10px; }
+      .social-links span { display: none; }
     }
 
     .card-img { margin: -22px -22px 14px; border-radius: 14px 14px 0 0; overflow: hidden; background: var(--img-placeholder); }
