@@ -4,8 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SolyMix — 1:1 Barefoot Leather Shoe, Bag &amp; Laser Cut SVG Patterns</title>
-  <meta name="description" content="Instant download 1:1 printable PDF, SVG &amp; DXF patterns for handmade barefoot leather shoes, artisan bags, minimalist wallets, and parametric laser cut wood projects. Rated 4.7 on Etsy — 25% OFF shop-wide + 35% OFF 3+ items." />
+  <meta name="description" content="1:1 printable PDF, SVG and DXF patterns for barefoot leather shoes, bags, wallets and laser cut wood projects. Rated 4.7 on Etsy. 25% OFF now." />
   <link rel="canonical" href="https://solymix.com/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:image" content="https://solymix.com/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SolyMix — 1:1 barefoot leather and laser cut pattern packs" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- =========================================================
        PINTEREST WEBSITE CLAIM (RICH PINS)
@@ -25,8 +33,11 @@
   {
     "@context": "https://schema.org",
     "@type": "OnlineStore",
+    "@id": "https://solymix.com/#organization",
     "name": "SolyMix",
     "url": "https://solymix.com/",
+    "logo": "https://solymix.com/apple-touch-icon.png",
+    "image": "https://solymix.com/og-cover.jpg",
     "sameAs": [
       "https://solymix.etsy.com",
       "https://www.pinterest.com/leatherandlaserlab/",
@@ -524,6 +535,7 @@
     .channel-card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
     .channel-card .ch-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cognac-dark); margin-bottom: 8px; }
     .dl-note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   </style>
 </head>
 <body>
@@ -544,6 +556,8 @@
       <a href="https://solymix.etsy.com" target="_blank" rel="noopener" class="btn btn-primary">Browse All 136+ Patterns &rarr;</a>
     </div>
   </header>
+
+  <main>
 
   <!-- Hero -->
   <section class="hero">
@@ -589,19 +603,19 @@
         <h2>Bestsellers &amp; Flagship Bundles</h2>
         <p>Every link opens directly in our official Etsy shop with instant digital delivery.</p>
       </div>
-      <div class="filters" role="tablist" aria-label="Filter patterns by category">
-        <button class="filter-btn active" data-filter="all">All (12)</button>
-        <button class="filter-btn" data-filter="bundle">Mega Bundles</button>
-        <button class="filter-btn" data-filter="footwear">Barefoot Shoes</button>
-        <button class="filter-btn" data-filter="leather">Bags &amp; Wallets</button>
-        <button class="filter-btn" data-filter="laser">Laser Cut SVG</button>
+      <div class="filters" role="group" aria-label="Filter patterns by category">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All (12)</button>
+        <button class="filter-btn" data-filter="bundle" aria-pressed="false">Mega Bundles</button>
+        <button class="filter-btn" data-filter="footwear" aria-pressed="false">Barefoot Shoes</button>
+        <button class="filter-btn" data-filter="leather" aria-pressed="false">Bags &amp; Wallets</button>
+        <button class="filter-btn" data-filter="laser" aria-pressed="false">Laser Cut SVG</button>
       </div>
     </div>
 
     <div class="grid" id="product-grid">
       <!-- 1 -->
       <article class="card" data-cat="bundle footwear">
-        <div class="card-img"><img src="assets/products/11-p01_master_vault_5in1.jpg" alt="The Master Vault 5-in-1 Barefoot Shoe Collection" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/11-p01_master_vault_5in1.jpg" width="800" height="800" alt="The Master Vault 5-in-1 Barefoot Shoe Collection" fetchpriority="high"></div>
         <div>
           <div class="card-top">
             <span class="tag bundle">Flagship 5-in-1</span>
@@ -618,7 +632,7 @@
 
       <!-- 2 -->
       <article class="card" data-cat="bundle leather">
-        <div class="card-img"><img src="assets/products/12-p02_vault_vol2_20bundle.jpg" alt="Ultimate 20-Bundle Leathercraft Pattern Vault Vol. 2" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/12-p02_vault_vol2_20bundle.jpg" width="800" height="800" alt="Ultimate 20-Bundle Leathercraft Pattern Vault Vol. 2"></div>
         <div>
           <div class="card-top">
             <span class="tag bundle">Top Seller</span>
@@ -635,7 +649,7 @@
 
       <!-- 3 -->
       <article class="card" data-cat="bundle leather">
-        <div class="card-img"><img src="assets/products/13-p03_allshop_40pattern.jpg" alt="All-Shop 40-Pattern Leathercraft Workshop Bundle" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/13-p03_allshop_40pattern.jpg" width="800" height="597" alt="All-Shop 40-Pattern Leathercraft Workshop Bundle"></div>
         <div>
           <div class="card-top">
             <span class="tag bundle">Mega Library</span>
@@ -652,7 +666,7 @@
 
       <!-- 4 -->
       <article class="card" data-cat="leather">
-        <div class="card-img"><img src="assets/products/14-p04_atlas_backpack.jpg" alt="The Atlas Roll-Top Heritage Leather Backpack" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/14-p04_atlas_backpack.jpg" width="800" height="597" alt="The Atlas Roll-Top Heritage Leather Backpack" loading="lazy"></div>
         <div>
           <div class="card-top">
             <span class="tag">Leather Bag</span>
@@ -669,7 +683,7 @@
 
       <!-- 5 -->
       <article class="card" data-cat="leather">
-        <div class="card-img"><img src="assets/products/15-p05_crest_wallet.jpg" alt="The Crest Snap Minimalist Leather Wallet Pattern" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/15-p05_crest_wallet.jpg" width="800" height="597" alt="The Crest Snap Minimalist Leather Wallet Pattern" loading="lazy"></div>
         <div>
           <div class="card-top">
             <span class="tag">Minimalist EDC</span>
@@ -686,7 +700,7 @@
 
       <!-- 6 -->
       <article class="card" data-cat="footwear">
-        <div class="card-img"><img src="assets/products/16-p06_maryjane_flats.jpg" alt="Barefoot Mary Jane  Ballet Flats 3-in-1 Pattern" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/16-p06_maryjane_flats.jpg" width="800" height="800" alt="Barefoot Mary Jane  Ballet Flats 3-in-1 Pattern" loading="lazy"></div>
         <div>
           <div class="card-top">
             <span class="tag">Barefoot Footwear</span>
@@ -703,7 +717,7 @@
 
       <!-- 7 -->
       <article class="card" data-cat="footwear">
-        <div class="card-img"><img src="assets/products/17-p07_sandals_huarache.jpg" alt="Barefoot Leather Sandals  Huarache 4-in-1" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/17-p07_sandals_huarache.jpg" width="800" height="600" alt="Barefoot Leather Sandals  Huarache 4-in-1" loading="lazy"></div>
         <div>
           <div class="card-top">
             <span class="tag">Barefoot Footwear</span>
@@ -720,7 +734,7 @@
 
       <!-- 8 -->
       <article class="card" data-cat="bundle leather">
-        <div class="card-img"><img src="assets/products/18-p08_vault_vol1_20bundle.jpg" alt="Ultimate 20-Bundle Leathercraft Pattern Vault Vol. 1" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/18-p08_vault_vol1_20bundle.jpg" width="800" height="800" alt="Ultimate 20-Bundle Leathercraft Pattern Vault Vol. 1" loading="lazy"></div>
         <div>
           <div class="card-top">
             <span class="tag bundle">45 Templates</span>
@@ -737,7 +751,7 @@
 
       <!-- 9 -->
       <article class="card" data-cat="laser">
-        <div class="card-img"><img src="assets/products/19-p09_birdhouse_54.jpg" alt="Birdhouse  Wooden Bird Feeder 54+ Laser Cut Bundle" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/19-p09_birdhouse_54.jpg" width="800" height="800" alt="Birdhouse  Wooden Bird Feeder 54+ Laser Cut Bundle" loading="lazy"></div>
         <div>
           <div class="card-top">
             <span class="tag laser">Laser Cut SVG</span>
@@ -754,7 +768,7 @@
 
       <!-- 10 -->
       <article class="card" data-cat="laser">
-        <div class="card-img"><img src="assets/products/20-p10_book_nook_3in1.jpg" alt="3D Illuminated Book Nook 3-in-1 Laser Cut Bundle" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/20-p10_book_nook_3in1.jpg" width="800" height="800" alt="3D Illuminated Book Nook 3-in-1 Laser Cut Bundle" loading="lazy"></div>
         <div>
           <div class="card-top">
             <span class="tag laser">Laser Cut SVG</span>
@@ -771,7 +785,7 @@
 
       <!-- 11 -->
       <article class="card" data-cat="laser">
-        <div class="card-img"><img src="assets/products/21-p11_lampshade_5in1.jpg" alt="Architectural Geometric Wooden Lampshade 5-in-1" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/21-p11_lampshade_5in1.jpg" width="800" height="800" alt="Architectural Geometric Wooden Lampshade 5-in-1" loading="lazy"></div>
         <div>
           <div class="card-top">
             <span class="tag laser">Laser Cut SVG</span>
@@ -788,7 +802,7 @@
 
       <!-- 12 -->
       <article class="card" data-cat="laser">
-        <div class="card-img"><img src="assets/products/22-p12_espresso_bar_4in1.jpg" alt="Espresso  Coffee Bar Organizer 4-in-1 Laser Bundle" loading="lazy"></div>
+        <div class="card-img"><img src="assets/products/22-p12_espresso_bar_4in1.jpg" width="800" height="800" alt="Espresso  Coffee Bar Organizer 4-in-1 Laser Bundle" loading="lazy"></div>
         <div>
           <div class="card-top">
             <span class="tag laser">Laser Cut SVG</span>
@@ -817,6 +831,7 @@
       </div>
       <div class="lead-form">
         <form id="gift-form" novalidate>
+          <label for="gift-email" class="sr-only">Email address</label>
           <input type="email" id="gift-email" name="email" placeholder="Your email address" required autocomplete="email">
           <button type="submit" id="gift-btn">Send Me the Free Patterns &rarr;</button>
         </form>
@@ -876,6 +891,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer -->
   <footer>
     <div class="social-links">
@@ -898,8 +915,9 @@
 
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
+        filterButtons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         const filter = btn.dataset.filter;
         cards.forEach(card => {
           const cats = card.dataset.cat.split(' ');
