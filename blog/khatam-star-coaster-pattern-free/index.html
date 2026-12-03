@@ -220,9 +220,10 @@
     @media (max-width: 600px) {
       header { padding: 16px; flex-wrap: wrap; row-gap: 12px; }
       .nav-actions { width: 100%; }
-      .nav-actions .btn { flex: 1; padding: 10px 8px; font-size: 0.8rem; white-space: nowrap; }
+      .nav-actions .btn { flex: 1 1 0; min-width: 0; padding: 10px 8px; font-size: 0.8rem; white-space: normal; line-height: 1.25; text-align: center; }
       main { padding: 28px 16px 48px; }
     }
+    .hp-field { position: absolute !important; left: -9999px !important; top: auto !important; width: 1px; height: 1px; overflow: hidden; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   </style>
 <style>
@@ -315,6 +316,7 @@
         <form id="gift-form" novalidate>
           <label for="gift-email" class="sr-only">Email address</label>
           <input type="email" id="gift-email" name="email" placeholder="Your email address" required autocomplete="email">
+          <div class="hp-field" aria-hidden="true"><label for="gift-website">Website</label><input type="text" id="gift-website" name="website" tabindex="-1" autocomplete="off"></div>
           <button type="submit" id="gift-btn">Send Me the Free Kit &rarr;</button>
         </form>
         <div class="lead-note" id="gift-note">Enter your email and the kit unlocks instantly, right here: color-coded SVG cut/engrave layers, DXF in millimeters, and a 1:1 print PDF with a 100mm calibration square. We also email you the link.</div>
@@ -334,6 +336,8 @@
   var note = document.getElementById('gift-note');
   var success = document.getElementById('gift-success');
   var fail = document.getElementById('gift-fail');
+  var hp = document.getElementById('gift-website');
+  var opened = Date.now();
   function submitGift() {
     var email = input.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
@@ -345,7 +349,11 @@
     btn.textContent = 'Sending\u2026';
     fail.hidden = true;
     // Show the download right away; the list request finishes in the background.
-    try { fetch(ENDPOINT + '?email=' + encodeURIComponent(email) + '&source=blog', { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
+    var tooFast = (Date.now() - opened) < 2500;
+    var trapped = !!(hp && hp.value.trim());
+    if (!tooFast && !trapped) {
+      try { fetch(ENDPOINT + '?email=' + encodeURIComponent(email) + '&source=blog', { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
+    }
     form.hidden = true;
     note.hidden = true;
     fail.hidden = true;
