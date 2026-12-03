@@ -537,6 +537,15 @@
     .channel-card .ch-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cognac-dark); margin-bottom: 8px; }
     .dl-note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
     .hp-field { position: absolute !important; left: -9999px !important; top: auto !important; width: 1px; height: 1px; overflow: hidden; }
+    /* Social icon links */
+    .social-icons { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .social-icons a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--cognac); display: inline-flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.05rem; font-weight: 700; line-height: 1; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease; }
+    .social-icons a:hover { background: var(--cognac); border-color: var(--cognac); color: #FAF6F0; transform: translateY(-2px); }
+    /* Share button on product cards */
+    .share-btn { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--cognac); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+    .share-btn:hover { background: var(--cognac); border-color: var(--cognac); color: #FAF6F0; }
+    .share-btn.copied { background: var(--sage); border-color: var(--sage); color: #FAF6F0; }
+    .share-btn svg { width: 16px; height: 16px; display: block; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   </style>
 </head>
@@ -629,6 +638,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4628472626" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4628472626" data-title="The Master Vault 5-in-1 Barefoot Shoe Collection" aria-label="Share The Master Vault 5-in-1 Barefoot Shoe Collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -646,6 +657,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4621917201" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4621917201" data-title="Ultimate 20-Bundle Leathercraft Pattern Vault Vol. 2" aria-label="Share Ultimate 20-Bundle Leathercraft Pattern Vault Vol. 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -663,6 +676,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4621934402" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4621934402" data-title="All-Shop 40-Pattern Leathercraft Workshop Bundle" aria-label="Share All-Shop 40-Pattern Leathercraft Workshop Bundle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -680,6 +695,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4628430171" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4628430171" data-title="The Atlas Roll-Top Heritage Leather Backpack" aria-label="Share The Atlas Roll-Top Heritage Leather Backpack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -697,6 +714,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4629399690" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4629399690" data-title="The Crest Snap Minimalist Leather Wallet Pattern" aria-label="Share The Crest Snap Minimalist Leather Wallet Pattern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -714,6 +733,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4627280144" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4627280144" data-title="Barefoot Mary Jane &amp; Ballet Flats 3-in-1 Pattern" aria-label="Share Barefoot Mary Jane &amp; Ballet Flats 3-in-1 Pattern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -731,6 +752,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4626545712" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4626545712" data-title="Barefoot Leather Sandals &amp; Huarache 4-in-1" aria-label="Share Barefoot Leather Sandals &amp; Huarache 4-in-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -748,6 +771,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4620338525" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4620338525" data-title="Ultimate 20-Bundle Leathercraft Pattern Vault Vol. 1" aria-label="Share Ultimate 20-Bundle Leathercraft Pattern Vault Vol. 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -765,6 +790,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4491305381" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4491305381" data-title="Birdhouse &amp; Wooden Bird Feeder 54+ Laser Cut Bundle" aria-label="Share Birdhouse &amp; Wooden Bird Feeder 54+ Laser Cut Bundle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -782,6 +809,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4627285770" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4627285770" data-title="3D Illuminated Book Nook 3-in-1 Laser Cut Bundle" aria-label="Share 3D Illuminated Book Nook 3-in-1 Laser Cut Bundle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -799,6 +828,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4628484150" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4628484150" data-title="Architectural Geometric Wooden Lampshade 5-in-1" aria-label="Share Architectural Geometric Wooden Lampshade 5-in-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
 
@@ -816,6 +847,8 @@
         <div class="card-foot">
           <span class="deal-note">25% OFF Now</span>
           <a class="card-link" href="https://solymix.etsy.com/listing/4628481017" target="_blank" rel="noopener">View on Etsy &rarr;</a>
+        
+          <button class="share-btn" type="button" data-share data-url="https://solymix.etsy.com/listing/4628481017" data-title="Espresso &amp; Coffee Bar Organizer 4-in-1 Laser Bundle" aria-label="Share Espresso &amp; Coffee Bar Organizer 4-in-1 Laser Bundle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"></path></svg></button>
         </div>
       </article>
     </div>
@@ -898,14 +931,20 @@
 
   <!-- Footer -->
   <footer>
+    <div class="social-icons">
+      <a href="https://solymix.etsy.com" target="_blank" rel="noopener me" aria-label="SolyMix on Etsy" title="Etsy">E</a>
+      <a href="https://www.pinterest.com/leatherandlaserlab/" target="_blank" rel="noopener me" aria-label="Leather &amp; Laser Lab on Pinterest" title="Pinterest">P</a>
+      <a href="https://www.youtube.com/@leatherandlaserlab" target="_blank" rel="noopener me" aria-label="Leather &amp; Laser Lab on YouTube" title="YouTube">Y</a>
+      <a href="https://www.reddit.com/user/SolyMixStudio" target="_blank" rel="noopener me" aria-label="u/SolyMixStudio on Reddit" title="Reddit">R</a>
+    </div>
     <div class="social-links">
       <a href="https://solymix.etsy.com" target="_blank" rel="noopener">Etsy Shop (Share &amp; Save)</a>
       <span>&bull;</span>
-      <a href="https://www.pinterest.com/leatherandlaserlab/" target="_blank" rel="noopener">Pinterest (Leather &amp; Laser Lab)</a>
+      <a href="https://www.pinterest.com/leatherandlaserlab/" target="_blank" rel="noopener me">Pinterest (Leather &amp; Laser Lab)</a>
       <span>&bull;</span>
-      <a href="https://www.youtube.com/@leatherandlaserlab" target="_blank" rel="noopener">YouTube (Leather &amp; Laser Lab)</a>
+      <a href="https://www.youtube.com/@leatherandlaserlab" target="_blank" rel="noopener me">YouTube (Leather &amp; Laser Lab)</a>
       <span>&bull;</span>
-      <a href="https://www.reddit.com/user/SolyMixStudio" target="_blank" rel="noopener">Reddit (u/SolyMixStudio)</a>
+      <a href="https://www.reddit.com/user/SolyMixStudio" target="_blank" rel="noopener me">Reddit (u/SolyMixStudio)</a>
     </div>
     <div>&copy; 2026 SolyMix &mdash; Damietta, Egypt &middot; <a href="mailto:hello@solymix.com">hello@solymix.com</a> &middot; <a href="/privacy/">Privacy Policy</a></div>
     <div class="tm-note">Etsy is a trademark of Etsy, Inc. This site is not created or endorsed by Etsy, Inc.</div>
@@ -964,6 +1003,33 @@
   }
   form.addEventListener('submit', function (ev) { ev.preventDefault(); submitGift(); });
   document.getElementById('gift-retry').addEventListener('click', function (ev) { ev.preventDefault(); fail.hidden = true; submitGift(); });
+})();
+</script>
+<script>
+(function () {
+  var grid = document.getElementById('product-grid');
+  if (!grid) return;
+  grid.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('[data-share]');
+    if (!btn) return;
+    ev.preventDefault();
+    var url = btn.getAttribute('data-url');
+    var title = btn.getAttribute('data-title') || 'SolyMix pattern';
+    function copied() {
+      btn.classList.add('copied');
+      btn.setAttribute('aria-label', 'Link copied');
+      setTimeout(function () { btn.classList.remove('copied'); btn.setAttribute('aria-label', 'Share ' + title); }, 1600);
+    }
+    if (navigator.share) {
+      navigator.share({ title: title, url: url }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (navigator.clipboard) { navigator.clipboard.writeText(url).then(copied).catch(function () { window.prompt('Copy this link:', url); }); }
+      });
+      return;
+    }
+    if (navigator.clipboard) { navigator.clipboard.writeText(url).then(copied).catch(function () { window.prompt('Copy this link:', url); }); return; }
+    window.prompt('Copy this link:', url);
+  });
 })();
 </script>
 </body>
