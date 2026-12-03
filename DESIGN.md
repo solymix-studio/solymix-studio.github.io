@@ -2,7 +2,7 @@
 
 Working rules for every page we build: solymix.com, the blog, landing pages, and any future surface. Derived from the pages already live, not invented. When a new page needs a decision this file does not cover, copy the nearest live pattern and add the rule here.
 
-Last updated: 2026-12-03. Source of truth for what exists: `index.html` (landing), `/blog/` pages.
+Last updated: 2026-12-03 (second pass: blog brought onto the system, landing token fixes applied). Source of truth for what exists: `index.html` (landing), `/blog/` pages.
 
 ## 1. Brand feel
 
@@ -24,6 +24,13 @@ Warm, handmade, precise. SolyMix sells laser-cut and leather craft patterns, so 
 | `--brass` | `#C5964C` | Reserved metallic accent: ornaments, dividers, small details. Not for body text or large fills. |
 | `--sage` | `#2F5238` | Success states, "laser cut" tags, deal/saving notes. Green always means craft-positive or success. |
 | `--border` | `#E5D9C8` | All 1px borders on light surfaces. No other border colour on light. |
+| `--gold` | `#F0C987` | Accents on dark surfaces only: badges, strong text, links, focus rings. |
+| `--gold-btn` | `#E0A858` | Button background on dark surfaces only. |
+| `--gold-btn-hover` | `#EDB86C` | Hover state for `--gold-btn`; small links on dark. |
+| `--tag-laser-bg` | `#E8F1EB` | Background of the "laser cut" tag, with sage text. |
+| `--tag-bundle-bg` | `#FBF0DC` | Background of the bundle tag, with `--tag-bundle-ink` text. |
+| `--tag-bundle-ink` | `#8A5A10` | Text colour on `--tag-bundle-bg` only. |
+| `--img-placeholder` | `#E9E2D5` | Image loading/placeholder background behind card photos. |
 
 ### Dark-surface palette (lead boxes, promo blocks)
 
@@ -32,8 +39,8 @@ Dark blocks are the only place these appear:
 - Background: `linear-gradient(135deg, #241A14 0%, #3A271B 100%)`
 - Primary text on dark: `#FAF6F0`
 - Secondary text on dark: `#D8CBBF`; faint notes `#C7B8AA`
-- Gold accents on dark: `#F0C987` (badges, links, focus rings)
-- Button on dark: background `#E0A858`, hover `#EDB86C`, text `#1F1712`
+- Gold accents on dark: `--gold` (badges, links, focus rings). Alpha variants for badge fills/borders stay inline as `rgba(240, 201, 135, ...)`.
+- Button on dark: background `--gold-btn`, hover `--gold-btn-hover`, text `--ink`
 - Success panel on dark: background `rgba(47, 82, 56, 0.35)`, border `#6FAF82`, text `#E7F7EC`
 
 ### Rules
@@ -98,8 +105,8 @@ Rules:
 ### Tags and pills
 
 - Default tag: surface-warm background, cognac-dark text.
-- Laser tag: `#E8F1EB` background, sage text.
-- Bundle tag: `#FBF0DC` background, `#8A5A10` text.
+- Laser tag: `--tag-laser-bg` background, sage text.
+- Bundle tag: `--tag-bundle-bg` background, `--tag-bundle-ink` text.
 - Filter pills: white with border; active/hover state inverts to ink background, cream text.
 
 ### Forms (lead capture)
@@ -120,7 +127,7 @@ Rules:
 ## 6. Images
 
 - Card images sit flush against the card top: negative margins matching card padding, 14px top radius, fixed height 190px, `object-fit: cover`.
-- Placeholder/loading background: `#E9E2D5`.
+- Placeholder/loading background: `--img-placeholder`.
 - Hover: image scales to 1.045 over 0.35s.
 - Product and process photos should read warm: wood, leather, craft paper. No cold white studio backgrounds when a warm alternative exists.
 - No text baked into images, no watermarks, no borders or frames around photos beyond the card radius.
@@ -141,9 +148,9 @@ Rules:
 
 Recorded so we fix deliberately, not by drift. Do not restyle silently; fixes go through Ahmed's approval like any visible change.
 
-1. **Blog index and blog posts are off-system.** They use Georgia serif for body text, a 720px plain container, no palette, no header/footer, no brand mark, and default browser link styling. They should adopt this file's tokens, fonts, header, and footer.
-2. **The hero "star pill" on the landing page is purple** (`#EFE7F7` / `#4D247A` / `#D9C4F0`). Off-palette one-off; should move to a warm scheme (surface-warm + cognac-dark, or the gold-on-cream equivalent).
-3. **Gold-on-dark values are not tokenized.** `#F0C987`, `#E0A858`, `#EDB86C` appear in the lead box and promo bar as raw hex while `--brass` sits unused. These should become named tokens.
-4. **Channel cards use near-miss hexes** (`#E5DCCB` border, `#5C5344` text, `#8A6B2F` label) instead of `--border`, `--muted`, and the tag scale.
-5. **The blog post gift form re-skins the dark lead form as a light cream panel through overrides.** One form component should exist in two sanctioned variants (on-dark, on-light), not a base style plus local patches.
-6. **Tag and image placeholder colours are hard-coded** (`#E8F1EB`, `#FBF0DC`, `#8A5A10`, `#E9E2D5`) instead of tokens.
+1. ~~Blog index and blog posts are off-system.~~ Fixed 2026-12-03: blog pages now use this file's tokens, fonts, header, and footer.
+2. ~~The hero "star pill" on the landing page is purple.~~ Fixed 2026-12-03: now surface-warm background, cognac-dark text, standard border.
+3. ~~Gold-on-dark values are not tokenized.~~ Fixed 2026-12-03: `--gold`, `--gold-btn`, `--gold-btn-hover` added and in use.
+4. ~~Channel cards use near-miss hexes.~~ Fixed 2026-12-03: now `--surface`, `--border`, `--muted`, `--cognac-dark`.
+5. **The blog post gift form re-skins the dark lead form as a light cream panel through overrides.** One form component should exist in two sanctioned variants (on-dark, on-light), not a base style plus local patches. Still open.
+6. ~~Tag and image placeholder colours are hard-coded.~~ Fixed 2026-12-03: `--tag-laser-bg`, `--tag-bundle-bg`, `--tag-bundle-ink`, `--img-placeholder` added and in use.
