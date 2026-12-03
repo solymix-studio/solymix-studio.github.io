@@ -54,6 +54,13 @@
       --brass: #C5964C;
       --sage: #2F5238;
       --border: #E5D9C8;
+      --gold: #F0C987;
+      --gold-btn: #E0A858;
+      --gold-btn-hover: #EDB86C;
+      --tag-laser-bg: #E8F1EB;
+      --tag-bundle-bg: #FBF0DC;
+      --tag-bundle-ink: #8A5A10;
+      --img-placeholder: #E9E2D5;
       --shadow: 0 10px 30px rgba(31, 23, 18, 0.06);
       --radius: 16px;
     }
@@ -80,12 +87,12 @@
       font-weight: 500;
       letter-spacing: 0.02em;
     }
-    .promo-bar strong { color: #F0C987; }
+    .promo-bar strong { color: var(--gold); }
     .promo-bar a {
       text-decoration: underline;
       text-underline-offset: 3px;
       margin-left: 8px;
-      color: #F0C987;
+      color: var(--gold);
       font-weight: 700;
     }
 
@@ -169,9 +176,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #EFE7F7;
-      color: #4D247A;
-      border: 1px solid #D9C4F0;
+      background: var(--surface-warm);
+      color: var(--cognac-dark);
+      border: 1px solid var(--border);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -316,12 +323,12 @@
       color: var(--cognac-dark);
     }
     .tag.laser {
-      background: #E8F1EB;
+      background: var(--tag-laser-bg);
       color: var(--sage);
     }
     .tag.bundle {
-      background: #FBF0DC;
-      color: #8A5A10;
+      background: var(--tag-bundle-bg);
+      color: var(--tag-bundle-ink);
     }
     .formats {
       font-size: 0.75rem;
@@ -376,7 +383,7 @@
     .lead-badge {
       display: inline-block;
       background: rgba(240, 201, 135, 0.16);
-      color: #F0C987;
+      color: var(--gold);
       border: 1px solid rgba(240, 201, 135, 0.35);
       padding: 4px 12px;
       border-radius: 999px;
@@ -416,20 +423,20 @@
       outline: none;
     }
     .lead-form input:focus {
-      border-color: #F0C987;
+      border-color: var(--gold);
     }
     .lead-form button {
       width: 100%;
       padding: 13px 18px;
       border-radius: 10px;
-      background: #E0A858;
+      background: var(--gold-btn);
       color: #1F1712;
       font-weight: 700;
       font-size: 0.95rem;
       border: none;
       cursor: pointer;
     }
-    .lead-form button:hover { background: #EDB86C; }
+    .lead-form button:hover { background: var(--gold-btn-hover); }
     .lead-note {
       font-size: 0.76rem;
       color: #C7B8AA;
@@ -500,16 +507,16 @@
       .section { padding: 0 16px; }
     }
 
-    .card-img { margin: -22px -22px 14px; border-radius: 14px 14px 0 0; overflow: hidden; background: #e9e2d5; }
+    .card-img { margin: -22px -22px 14px; border-radius: 14px 14px 0 0; overflow: hidden; background: var(--img-placeholder); }
     .card-img img { width: 100%; height: 190px; object-fit: cover; display: block; transition: transform 0.35s ease; }
     .card:hover .card-img img { transform: scale(1.045); }
     .channels { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-    .channel-card { background: #fff; border: 1px solid #e5dccb; border-radius: 14px; padding: 20px 22px; text-decoration: none; color: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease; display: block; }
+    .channel-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; text-decoration: none; color: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease; display: block; }
     .channel-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(58,42,20,0.12); }
     .channel-card h3 { font-size: 1.02rem; margin: 0 0 6px; }
-    .channel-card p { margin: 0; font-size: 0.86rem; color: #5c5344; line-height: 1.5; }
-    .channel-card .ch-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8a6b2f; margin-bottom: 8px; }
-    .dl-note { font-size: 0.8rem; color: #6b6152; margin-top: 10px; }
+    .channel-card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+    .channel-card .ch-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cognac-dark); margin-bottom: 8px; }
+    .dl-note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -812,7 +819,7 @@
           <p style="margin:0 0 10px;">You're on the list! Your download is ready:</p>
           <a href="gift/5-SolyMix_FREE_Khatam_Star_Coaster_Kit_SVG_DXF_PDF.zip" download="SolyMix_FREE_Khatam_Star_Coaster_Kit_SVG_DXF_PDF.zip"><button type="button">Download the Free Kit Now &rarr;</button></a>
         </div>
-        <div class="lead-note" id="gift-fail" hidden>Couldn't reach our list server. <a href="#" id="gift-retry" style="color:#EDB86C;">Try again</a> or <a href="gift/5-SolyMix_FREE_Khatam_Star_Coaster_Kit_SVG_DXF_PDF.zip" download="SolyMix_FREE_Khatam_Star_Coaster_Kit_SVG_DXF_PDF.zip" style="color:#EDB86C;">download the kit directly</a>.</div>
+        <div class="lead-note" id="gift-fail" hidden>Couldn't reach our list server. <a href="#" id="gift-retry" style="color:var(--gold-btn-hover);">Try again</a> or <a href="gift/5-SolyMix_FREE_Khatam_Star_Coaster_Kit_SVG_DXF_PDF.zip" download="SolyMix_FREE_Khatam_Star_Coaster_Kit_SVG_DXF_PDF.zip" style="color:var(--gold-btn-hover);">download the kit directly</a>.</div>
       </div>
     </div>
   </section>
@@ -933,4 +940,3 @@
 </script>
 </body>
 </html>
-
