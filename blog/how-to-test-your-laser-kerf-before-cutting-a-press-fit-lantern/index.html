@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>How to Test Your Laser's Kerf Before Cutting a Press-Fit Lantern | SolyMix</title>
+<meta name="description" content="A 0.1 mm kerf error can turn a snug lantern into a loose one. Here is how to run a kerf test, read the result, and cut a 3D laser cut lantern that fits first">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://solymix.com/blog/how-to-test-your-laser-kerf-before-cutting-a-press-fit-lantern/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:image" content="https://solymix.com/og-how-to-test-your-laser-kerf-before-cutting-a-press-fit-lantern.jpg">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="How to Test Your Laser's Kerf Before Cutting a Press-Fit Lantern">
+  <meta name="twitter:card" content="summary_large_image" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SolyMix" />
+<meta property="og:title" content="How to Test Your Laser's Kerf Before Cutting a Press-Fit Lantern | SolyMix">
+<meta property="og:description" content="A 0.1 mm kerf error can turn a snug lantern into a loose one. Here is how to run a kerf test, read the result, and cut a 3D laser cut lantern that fits first">
+<meta property="og:url" content="https://solymix.com/blog/how-to-test-your-laser-kerf-before-cutting-a-press-fit-lantern/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Test Your Laser's Kerf Before Cutting a Press-Fit Lantern",
+  "description": "A 0.1 mm kerf error can turn a snug lantern into a loose one. Here is how to run a kerf test, read the result, and cut a 3D laser cut lantern that fits first",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://solymix.com/blog/how-to-test-your-laser-kerf-before-cutting-a-press-fit-lantern/",
+  "image": [
+    "https://solymix.com/og-how-to-test-your-laser-kerf-before-cutting-a-press-fit-lantern.jpg"
+  ],
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "OnlineStore",
+    "@id": "https://solymix.com/#organization",
+    "name": "SolyMix",
+    "url": "https://solymix.com/"
+  },
+  "publisher": {
+    "@type": "OnlineStore",
+    "@id": "https://solymix.com/#organization",
+    "name": "SolyMix",
+    "url": "https://solymix.com/",
+    "logo": "https://solymix.com/apple-touch-icon.png"
+  }
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-warm: #F3ECE2;
+      --ink: #1F1712;
+      --muted: #5C4F45;
+      --cognac: #9A5B2F;
+      --cognac-dark: #7B4520;
+      --brass: #C5964C;
+      --sage: #2F5238;
+      --border: #E5D9C8;
+      --gold: #F0C987;
+      --gold-btn: #E0A858;
+      --gold-btn-hover: #EDB86C;
+      --tag-laser-bg: #E8F1EB;
+      --tag-bundle-bg: #FBF0DC;
+      --tag-bundle-ink: #8A5A10;
+      --img-placeholder: #E9E2D5;
+      --shadow: 0 10px 30px rgba(31, 23, 18, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cognac), var(--ink));
+      color: #FAF6F0;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--cognac);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(154, 91, 47, 0.24);
+    }
+    .btn-primary:hover {
+      background: var(--cognac-dark);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-warm);
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    main h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      line-height: 1.12;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    main h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 34px 0 10px;
+    }
+    main p {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+    main ul, main ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+    main li { margin-bottom: 8px; }
+    main a {
+      color: var(--cognac);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    main a:hover { color: var(--cognac-dark); }
+    .intro { color: var(--muted); }
+
+    .post-list { list-style: none; padding-left: 0; margin: 26px 0; }
+    .post-list li {
+      margin: 0;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-list a { font-size: 1.08rem; text-decoration: none; }
+    .post-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .social-links a:hover { color: var(--cognac); }
+    footer a {
+      color: inherit;
+      text-decoration: none;
+    }
+    footer div:not(.social-links):not(.tm-note) a { text-decoration: underline; text-underline-offset: 3px; }
+    .tm-note { margin-top: 10px; font-size: 0.78rem; }
+
+    @media (max-width: 900px) {
+      .social-links { flex-direction: column; gap: 10px; }
+      .social-links span { display: none; }
+    }
+    @media (max-width: 600px) {
+      header { padding: 16px; flex-wrap: wrap; row-gap: 12px; }
+      .nav-actions { width: 100%; }
+      .nav-actions .btn { flex: 1 1 0; min-width: 0; padding: 10px 8px; font-size: 0.8rem; white-space: normal; line-height: 1.25; text-align: center; }
+      main { padding: 28px 16px 48px; }
+    }
+    .hp-field { position: absolute !important; left: -9999px !important; top: auto !important; width: 1px; height: 1px; overflow: hidden; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  </style>
+<style>
+.lead-form {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lead-form input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .lead-form input:focus {
+      border-color: #F0C987;
+      box-shadow: 0 0 0 3px rgba(240, 201, 135, 0.45);
+    }
+    .lead-form button {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 10px;
+      background: #E0A858;
+      color: #1F1712;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+    .lead-form button:hover { background: #EDB86C; }
+.lead-form { margin: 24px 0; background: #faf6ee; border: 1px solid #e5dccb; }
+.lead-form input { border: 1px solid #cbbfa5; background: #fff; }
+.lead-note { font-size: 0.9rem; color: #6b5b3e; margin-top: 10px; }
+#gift-success a button { cursor: pointer; }
+</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+  <header>
+    <a href="https://solymix.com/" class="brand">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">SolyMix</span>
+    </a>
+    <div class="nav-actions">
+      <a href="https://solymix.com/#free-pattern" class="btn btn-secondary">Free Patterns</a>
+      <a href="https://solymix.etsy.com" target="_blank" rel="noopener" class="btn btn-primary">Browse All 136+ Patterns &rarr;</a>
+    </div>
+  </header>
+  <main>
+<h1>How to Test Your Laser's Kerf Before Cutting a Press-Fit Lantern</h1>
+<p style="color:#5C4F45;font-size:0.9rem;margin:0 0 18px;">Published <time datetime="2026-12-05">5 December 2026</time> &middot; SolyMix</p>
+<p>Press-fit lanterns look simple. You cut flat plywood, push the pieces together, and a lamp appears. The part that decides whether it works is tiny: the width of the slot, measured in tenths of a millimetre. If the slots are a touch too wide, the lantern wobbles and light leaks at every joint. A touch too narrow, and you crack the panels while forcing them together.</p>
+<p>The fix is a kerf test. It takes five minutes, and it saves a sheet of plywood.</p>
+<h2>What kerf is, and why it moves</h2>
+<p>Kerf is the width of material your laser burns away along the cut line. A laser does not cut a zero-width line. It removes a thin strip, so a 3.0 mm slot drawn in your file comes out slightly wider than drawn, and a tab comes out slightly smaller.</p>
+<p>The amount changes with things you do change from day to day:</p>
+<ul>
+<li>Laser power and speed</li>
+<li>Focus height</li>
+<li>Lens and nozzle condition</li>
+<li>Material type, batch, and moisture</li>
+<li>Air assist pressure</li>
+</ul>
+<p>That is why a setting that worked on last month's birch plywood can be a little off on this month's sheet, even from the same supplier. Plywood thickness also varies. A sheet sold as 3 mm is often 2.9 or 3.1 mm in practice.</p>
+<h2>Step 1: Cut a kerf comb</h2>
+<p>A kerf comb is a small strip with several slots of slightly different widths. You cut it, then push a piece of the same material into each slot and feel which one grips best.</p>
+<p>The 3D Laser Cut Lamp Lantern Bundle includes a 6-slot kerf calibration comb covering 2.80 mm to 3.30 mm. That range sits around the two common plywood sizes in the bundle, 3.0 mm metric and 3.2 mm (1/8 inch) imperial. If you already have a comb of your own, use it. The method is the same.</p>
+<p>Cut it on the exact sheet you plan to use for the lantern. Use the same power, speed, and focus you will use for the real job. A test on scrap from a different batch tells you very little.</p>
+<h2>Step 2: Read the fit</h2>
+<p>Take an offcut from that sheet. Try it in each slot, starting from the widest.</p>
+<ul>
+<li><strong>Falls in or slides with no resistance:</strong> too loose. This slot would leave gaps.</li>
+<li><strong>Slides in with light, even pressure and stays when you tilt the comb:</strong> this is the one you want.</li>
+<li><strong>Needs a mallet or splits the wood:</strong> too tight.</li>
+</ul>
+<p>Write down the slot width that gave the good fit. If two neighbouring slots both feel right, take the tighter one for hard materials like birch plywood and the looser one for MDF, which compresses a little.</p>
+<h2>Step 3: Pick the right file folder</h2>
+<p>This bundle ships with separate folders for 3.0 mm metric plywood and 3.2 mm (1/8 inch) imperial plywood or MDF. Measure your sheet with calipers in a few spots. Then choose the folder closest to the average reading.</p>
+<p>If your sheet reads somewhere between the two, trust your comb result over the label. Use the folder whose slot width is nearest to the one that fit the comb.</p>
+<h2>Step 4: Make a small adjustment, not a big one</h2>
+<p>If your comb says the best fit is between two slot sizes, you can offset the cut by a small amount in your laser software. Most programs have a kerf or offset setting. Change it in steps of 0.05 mm and re-test on one panel.</p>
+<p>Avoid editing the vector files by hand unless you need to. The files in the bundle are clean 1:1 mm SVG and DXF with closed paths and no duplicate lines, so a small software offset is easier to repeat and easier to undo.</p>
+<h2>Step 5: Check the layers before you cut</h2>
+<p>The files use colour-coded layers. Blue is inner cutouts, red is the outer cut, and navy is a 100 mm scale bar. Before cutting:</p>
+<ol>
+<li>Measure the scale bar on screen against the file. It should read 100 mm.</li>
+<li>Confirm cut order: inner cutouts first, outer cut last. This keeps the panel from shifting mid-job.</li>
+<li>Run the first lantern with one design only. Do not batch ten sheets until the first one assembles cleanly.</li>
+</ol>
+<h2>Which design to start with</h2>
+<p>The bundle has 10 designs at a finished size of 110 x 110 x 165 mm. Five are winter and holiday themed: Nordic Pine Forest, Winter Stag Meadow, Alpine Snowflake Star, Holiday Village Arch, and Crescent Night. Five are year-round architectural pieces: Moroccan Lattice Arch, Japanese Kumiko Grid, Art Deco Sunburst, Botanical Fern Window, and Minimalist Honeycomb.</p>
+<p>For a first test, pick a design with large open cutouts, like the Moroccan Lattice Arch or Minimalist Honeycomb. Large openings make it easy to see how the panels meet. Save the finer Kumiko grid for when your settings are dialled in.</p>
+<h2>Assembly tips for a tight fit</h2>
+<ul>
+<li>Dry-fit the whole lantern before any glue. A good press-fit often needs none.</li>
+<li>If a joint is slightly tight, rub the tab with a fine sanding block rather than forcing it.</li>
+<li>If a joint is slightly loose, add one thin line of wood glue inside the slot and clamp for a minute.</li>
+<li>Wipe soot from cut edges with a dry cloth. Soot can stop glue from bonding and leaves marks on light-coloured wood.</li>
+</ul>
+<h2>A note on lighting</h2>
+<p>These lanterns are designed for battery-operated LED tealights, LED puck lights, or low-heat E14/E27 LED bulbs. Do not use open flame candles. Wood and flame do not mix, and the thin panels will char fast.</p>
+<h2>The short version</h2>
+<ol>
+<li>Cut the kerf comb on your actual sheet, with your actual settings.</li>
+<li>Find the slot that grips firmly without force.</li>
+<li>Choose the 3.0 mm or 3.2 mm file folder that matches your measured thickness.</li>
+<li>Adjust kerf in small steps, and test on one panel.</li>
+<li>Start with an open design, then move to the detailed ones.</li>
+</ol>
+<p>Do this once per new sheet or batch and the rest of the project goes smoothly.</p>
+<h2>Get the files</h2>
+<p>The <strong><a href="https://shop.solymix.com/b/fdvVS">3D Laser Cut Lamp Lantern Bundle</a></strong> includes 10 lantern designs, 43 files in one ZIP, separate 3.0 mm and 3.2 mm folders, the kerf test comb, and a Start-Here Guide PDF. It is an instant digital download, so no physical item ships.</p>
+<p>You can also find SolyMix Studio on <a href="https://solymix.etsy.com">Etsy</a>.</p>
+<h2>Get the free kit</h2>
+<p>Enter your email and we'll send you the free SolyMix Khatam Star Coaster kit (SVG + DXF + 1:1 print PDF with the 100mm calibration square). We'll also send you new files and project ideas now and then. Unsubscribe any time.</p>
+<div class="lead-form">
+        <form id="gift-form" novalidate>
+          <label for="gift-email" class="sr-only">Email address</label>
+          <input type="email" id="gift-email" name="email" placeholder="Your email address" required autocomplete="email">
+          <div class="hp-field" aria-hidden="true"><label for="gift-website">Website</label><input type="text" id="gift-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGe3bbbw4AdKtbgt" data-theme="light" data-size="flexible" style="margin:12px 0;"></div>
+          <button type="submit" id="gift-btn">Send Me the Free Kit &rarr;</button>
+        </form>
+        <div class="lead-note" id="gift-note">Enter your email and the kit unlocks instantly, right here: color-coded SVG cut/engrave layers, DXF in millimeters, and a 1:1 print PDF with a 100mm calibration square. We also email you the link.</div>
+        <div id="gift-success" hidden>
+          <p style="margin:0 0 10px;">You're on the list! Your download is ready:</p>
+          <a href="/gift/5-SolyMix_FREE_Khatam_Star_Coaster_Kit_SVG_DXF_PDF.zip" download="SolyMix_FREE_Khatam_Star_Coaster_Kit_SVG_DXF_PDF.zip"><button type="button">Download the Free Kit Now &rarr;</button></a>
+        </div>
+        <div class="lead-note" id="gift-fail" hidden>Couldn't reach our list server. <a href="#" id="gift-retry" style="color:#EDB86C;">Try again</a> in a moment.</div>
+      </div>
+<script>
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbywRbcFi-HyD8lRNJ_BiG0LJRZue8eLLRQMOUO-lnjDTHQKLAu5_MiG7ON9jlJnlPgo/exec';
+  var form = document.getElementById('gift-form');
+  if (!form) return;
+  var input = document.getElementById('gift-email');
+  var btn = document.getElementById('gift-btn');
+  var note = document.getElementById('gift-note');
+  var success = document.getElementById('gift-success');
+  var fail = document.getElementById('gift-fail');
+  var hp = document.getElementById('gift-website');
+  var opened = Date.now();
+  function submitGift() {
+    var email = input.value.trim();
+    var tw = form.querySelector('[name="cf-turnstile-response"]');
+    var token = tw ? tw.value : '';
+    if (!token) { note.hidden = false; note.textContent = 'Please complete the quick verification above.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      note.textContent = 'Please enter a valid email address.';
+      input.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Sending\u2026';
+    fail.hidden = true;
+    // Show the download right away; the list request finishes in the background.
+    var tooFast = (Date.now() - opened) < 2500;
+    var trapped = !!(hp && hp.value.trim());
+    if (!tooFast && !trapped) {
+      try { fetch(ENDPOINT + '?email=' + encodeURIComponent(email) + '&source=blog&token=' + encodeURIComponent(token), { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
+    }
+    form.hidden = true;
+    note.hidden = true;
+    fail.hidden = true;
+    success.hidden = false;
+  }
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); submitGift(); });
+  document.getElementById('gift-retry').addEventListener('click', function (ev) { ev.preventDefault(); fail.hidden = true; submitGift(); });
+})();
+</script>
+<p><a href="https://solymix.com/">Back to SolyMix</a></p>
+  </main>
+  <footer>
+    <div class="social-links">
+      <a href="https://solymix.etsy.com" target="_blank" rel="noopener">Etsy Shop (Share &amp; Save)</a>
+      <span>&bull;</span>
+      <a href="https://www.pinterest.com/leatherandlaserlab/" target="_blank" rel="noopener">Pinterest (Leather &amp; Laser Lab)</a>
+      <span>&bull;</span>
+      <a href="https://www.facebook.com/profile.php?id=61596807677583" target="_blank" rel="noopener me">Facebook (SolyMix Studio)</a>
+      <span>&bull;</span>
+      <a href="https://www.youtube.com/@leatherandlaserlab" target="_blank" rel="noopener">YouTube (Leather &amp; Laser Lab)</a>
+      <span>&bull;</span>
+      <a href="https://www.reddit.com/user/SolyMixStudio" target="_blank" rel="noopener">Reddit (u/SolyMixStudio)</a>
+    </div>
+    <div><a href="/about/">About SolyMix</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy Policy</a></div>
+    <div>&copy; 2026 SolyMix &mdash; Damietta, Egypt &middot; <a href="/cdn-cgi/l/email-protection#4028252c2c2f00332f2c392d29386e232f2d"><span class="__cf_email__" data-cfemail="4f272a2323200f3c202336222637612c2022">[email&#160;protected]</span></a></div>
+    <div class="tm-note">Etsy is a trademark of Etsy, Inc. This site is not created or endorsed by Etsy, Inc.</div>
+  </footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/assets/utm.js" defer></script>
+</body>
+</html>
