@@ -1057,16 +1057,38 @@
     btn.disabled = true;
     btn.textContent = 'Sending\u2026';
     fail.hidden = true;
-    // Show the download right away; the list request finishes in the background.
+    // Confirm the signup with the list server before promising anything.
     var tooFast = (Date.now() - opened) < 2500;
     var trapped = !!(hp && hp.value.trim());
-    if (!tooFast && !trapped) {
-      try { fetch(ENDPOINT + '?email=' + encodeURIComponent(email) + '&source=home&token=' + encodeURIComponent(token), { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
+    if (tooFast || trapped) {
+      form.hidden = true;
+      note.hidden = true;
+      fail.hidden = true;
+      success.hidden = false;
+      return;
     }
-    form.hidden = true;
-    note.hidden = true;
-    fail.hidden = true;
-    success.hidden = false;
+    function showGiftFail() {
+      form.hidden = false;
+      note.hidden = true;
+      success.hidden = true;
+      fail.hidden = false;
+      btn.disabled = false;
+      btn.textContent = 'Send Me the Free Patterns \u2192';
+      try { if (window.turnstile && window.turnstile.reset) { window.turnstile.reset(); } } catch (e) {}
+    }
+    fetch(ENDPOINT + '?email=' + encodeURIComponent(email) + '&source=home&token=' + encodeURIComponent(token), { keepalive: true })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok === true) {
+          form.hidden = true;
+          note.hidden = true;
+          fail.hidden = true;
+          success.hidden = false;
+        } else {
+          showGiftFail();
+        }
+      })
+      .catch(showGiftFail);
   }
   form.addEventListener('submit', function (ev) { ev.preventDefault(); submitGift(); });
   document.getElementById('gift-retry').addEventListener('click', function (ev) { ev.preventDefault(); fail.hidden = true; submitGift(); });
