@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirecting | SolyMix</title>
+<style>
+  body { font-family: Georgia, serif; background: #f6f4ef; color: #1a2740; margin: 0; }
+  main { max-width: 560px; margin: 0 auto; padding: 64px 24px; }
+  .kicker { color: #c9a227; letter-spacing: 2px; font-size: 12px; text-transform: uppercase; margin: 0 0 10px; }
+  h1 { font-size: 24px; margin: 0 0 10px; }
+  p { font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
+  a { color: #7b4520; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">SolyMix</p>
+  <h1 id="h">One moment&hellip;</h1>
+  <p id="s">Taking you to the page you asked for.</p>
+  <p id="link"><a id="manual" href="/">Continue to solymix.com</a></p>
+  <div id="nf" hidden>
+    <p>We could not find that link. It may have been mistyped, or the page may have moved.</p>
+    <p><a href="/">Start at solymix.com</a> &middot; <a href="/blog/">All guides</a></p>
+  </div>
+</main>
+<script>
+(function () {
+  // Outbound/entry links we control, counted by path in Cloudflare Web Analytics:
+  //   https://solymix.com/go/c/<channel>/<target>/
+  // channel: pin, yt, makers, mail, reddit, fb, x, tumblr, qr (any short word)
+  // target:  khatam, kerf, blog, payhip, etsy, gift, home
+  var TARGETS = {
+    khatam: 'https://solymix.com/blog/khatam-star-coaster-pattern-free/',
+    kerf:   'https://solymix.com/blog/how-to-test-your-laser-kerf-before-cutting-a-press-fit-lantern/',
+    blog:   'https://solymix.com/blog/',
+    payhip: 'https://shop.solymix.com/b/fdvVS',
+    etsy:   'https://solymix.etsy.com',
+    gift:   'https://solymix.com/#free-pattern',
+    home:   'https://solymix.com/'
+  };
+  var parts = location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+  var target = null;
+  if (parts[0] === 'go' && parts.length >= 4) {
+    target = TARGETS[(parts[3] || '').toLowerCase()] || null;
+  }
+  if (!target) {
+    document.getElementById('h').textContent = 'Page not found';
+    document.getElementById('s').hidden = true;
+    document.getElementById('link').hidden = true;
+    document.getElementById('nf').hidden = false;
+    return;
+  }
+  var channel = (parts[2] || '').toLowerCase();
+  var slug = (parts[3] || '').toLowerCase();
+  var url = target;
+  try {
+    var u = new URL(target);
+    if (/etsy\.com$|payhip\.com$/.test(u.hostname) || /\.solymix\.com$/.test(u.hostname)) {
+      u.searchParams.set('utm_source', 'solymix');
+      u.searchParams.set('utm_medium', channel);
+      u.searchParams.set('utm_campaign', slug);
+      url = u.toString();
+    }
+  } catch (e) {}
+  document.getElementById('manual').href = url;
+  setTimeout(function () { location.replace(url); }, 600);
+})();
+</script>
+</body>
+</html>
