@@ -54,6 +54,10 @@
     .specs { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:10px; }
     .spec { background:var(--surface-warm); border-radius:12px; padding:14px 16px; font-size:0.95rem; }
     .links { display:flex; gap:16px; flex-wrap:wrap; font-size:0.9rem; margin-top:10px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 12px; }
+    .chip { background:var(--surface-warm); border:1px solid var(--border); border-radius:999px; padding:7px 14px; font-size:0.86rem; font-weight:600; color:var(--ink); }
+    .trust-list { list-style:none; padding:0; margin:0 0 4px; display:flex; flex-wrap:wrap; gap:10px 22px; font-size:0.88rem; color:var(--muted); }
+    .trust-list li::before { content:"✓"; color:var(--sage); font-weight:700; margin-right:7px; }
     footer { border-top:1px solid var(--border); padding:32px 24px 48px; text-align:center; color:var(--muted); font-size:0.88rem; }
     footer .links { margin-bottom:10px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
     @media (max-width:760px) { .hero { grid-template-columns:1fr; } h1 { font-size:1.75rem; } }
@@ -148,6 +152,19 @@
         <p class="micro">Files unlock right after payment, on the confirmation page and by email. Nothing is shipped.</p>
       </div>
     </div>
+
+    <h2>Inside the download</h2>
+    <div class="chips">
+      <span class="chip">PDF at 1:1 / actual size</span>
+      <span class="chip">SVG, layered</span>
+      <span class="chip">DXF in millimetres</span>
+      <span class="chip">Illustrated guide</span>
+    </div>
+    <ul class="trust-list">
+      <li>Instant download, no shipping</li>
+      <li>Kerf test piece included</li>
+      <li>Stitch holes placed at 1:1</li>
+    </ul>
 
     <h2>What you get</h2>
     <div class="card">
