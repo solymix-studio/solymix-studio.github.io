@@ -595,8 +595,11 @@
     .gift-pop-close:hover { background: rgba(255,255,255,0.12); }
     .gift-pop-skip { display: block; margin: 12px auto 0; background: none; border: 0; color: rgba(250,246,240,0.7); font-size: 0.82rem; text-decoration: underline; cursor: pointer; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .buy-direct-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .buy-direct-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 14px 20px; text-align: center; }
   </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <!-- Pinterest tag: insert the base code here once the tag ID is available -->
 </head>
 <body>
   <!-- Holiday Promo Bar (Routes via Etsy Share & Save) -->
@@ -682,6 +685,21 @@
         </div>
         <div class="lead-note" id="gift-fail" hidden>Couldn't reach our list server. <a href="#" id="gift-retry" style="color:var(--gold-btn-hover);">Try again</a> in a moment.</div>
       </div>
+    </div>
+  </section>
+
+  <!-- Buy direct from SolyMix (own shop, above the Etsy grid) -->
+  <section class="section" id="buy-direct">
+    <div class="section-head">
+      <div>
+        <h2>Buy direct from SolyMix</h2>
+        <p>Instant download from our own shop &mdash; same files, no marketplace account needed.</p>
+      </div>
+    </div>
+    <div class="buy-direct-grid">
+      <a class="btn btn-primary buy-direct-btn" href="https://shop.solymix.com/b/V8E3u?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=book-nook-3in1&amp;utm_content=home-buy-direct">Book Nook 3-in-1 &rarr;</a>
+      <a class="btn btn-primary buy-direct-btn" href="https://shop.solymix.com/b/oueIE?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=barefoot-sandal-4in1&amp;utm_content=home-buy-direct">Barefoot Sandal 4-in-1 &rarr;</a>
+      <a class="btn btn-primary buy-direct-btn" href="https://shop.solymix.com/b/J3ukX?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=minimalist-wallet-3in1&amp;utm_content=home-buy-direct">Vault Wallet 3-in-1 &rarr;</a>
     </div>
   </section>
 
