@@ -76,6 +76,15 @@
       "price": "4.99",
       "availability": "https://schema.org/InStock",
       "itemCondition": "https://schema.org/NewCondition",
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "doesNotShip": true
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": ["US","CA","GB","AU","DE","FR","IT","ES","NL","EG"],
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    },
       "seller": { "@type": "Organization", "@id": "https://solymix.com/#organization", "name": "SolyMix" }
     },
     "isPartOf": { "@id": "https://solymix.com/#website" }
