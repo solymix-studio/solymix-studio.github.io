@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser Kerf Calculator for Press-Fit Joints | SolyMix</title>
+<meta name="description" content="Measure your laser's kerf from one test slot, then get the exact slot width for a press-fit joint. Free calculator with a 0.05 mm step table for 3.0, 3.2 and 4.0 mm plywood.">
+<link rel="canonical" href="https://solymix.com/tools/kerf-calculator/">
+<style>
+:root{--cream:#faf7f0;--ink:#251e18;--accent:#7a4a21;--muted:#70665a;--line:#e3dbcd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+header a{color:var(--accent);text-decoration:none;font-weight:700;letter-spacing:.02em}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:18px 0 8px}
+.lede{color:var(--muted);margin:0 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 20px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+.out{margin-top:18px;padding:16px;border-radius:12px;background:#f3ede2;border:1px solid var(--line)}
+.out b{font-size:26px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--muted);font-weight:600}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="https://solymix.com/">SolyMix</a></header>
+<h1>Laser kerf calculator</h1>
+<p class="lede">Cut one test slot, measure it, and get the exact slot width for a press-fit joint. Works for any laser and any sheet.</p>
+<p class="hint">This calculator assumes the slot receives the edge of the sheet, and that both walls of the slot are cut with the same kerf.</p>
+
+<div class="card">
+  <label for="nominal">Slot width you drew (mm)</label>
+  <input id="nominal" type="number" step="0.01" value="3.00">
+  <p class="hint">The width of the slot in your file, before any compensation.</p>
+
+  <label for="measured">Slot width you measured on the cut part (mm)</label>
+  <input id="measured" type="number" step="0.01" value="3.15">
+  <p class="hint">Measure the slot opening with calipers, not the tab.</p>
+
+  <label for="material">Sheet thickness (mm)</label>
+  <input id="material" type="number" step="0.01" value="3.00">
+
+  <label for="fit">Fit you want</label>
+  <select id="fit">
+    <option value="0.10">Loose, for glue or a sliding fit (+0.10 mm clearance)</option>
+    <option value="0.05">Finger press, holds when tilted (+0.05 mm clearance)</option>
+    <option value="0" selected>Snug press, needs a light tap (0.00 mm clearance)</option>
+    <option value="-0.05">Hard press, mallet (−0.05 mm clearance, i.e. 0.05 mm interference)</option>
+  </select>
+
+  <div class="out">
+    <div>Your kerf</div>
+    <b id="kerf">0.15 mm</b>
+    <div class="hint" id="kerfnote"></div>
+    <div style="margin-top:14px">Slot width to draw for this fit</div>
+    <b id="slot">2.85 mm</b>
+    <div class="hint" id="slotnote"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin:0 0 4px;font-size:20px">0.05 mm step table</h2>
+  <p class="hint">Same sheet, same laser. Pick the row that matches the fit you want.</p>
+  <table>
+    <thead><tr><th>Slot to draw</th><th>Fit</th></tr></thead>
+    <tbody id="steps"></tbody>
+  </table>
+</div>
+
+<details>
+<summary>How the numbers are worked out</summary>
+<p>Kerf is the material the beam removes. If you drew a 3.00 mm slot and it measures 3.15 mm, the kerf is 0.15 mm, because a drawn slot cuts wider by exactly the kerf. The slot has to close on the sheet edge, which is 3.00 mm and is not cut, so the slot you draw is the thickness plus the clearance you want minus the kerf: 3.00 + 0.05 − 0.15 = 2.90 mm for a finger press. A negative clearance is interference.</p>
+<p>Measure three parts before you trust a number. Kerf changes with lens, focus, speed, power, and how clean the lens is.</p>
+</details>
+
+<footer>SolyMix pattern studio · <a href="https://solymix.com/blog/how-to-test-your-laser-kerf-before-cutting-a-press-fit-lantern/" style="color:var(--accent)">Full kerf guide</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){
+  const nom=parseFloat($('nominal').value)||0;
+  const mea=parseFloat($('measured').value)||0;
+  const mat=parseFloat($('material').value)||0;
+  const fit=parseFloat($('fit').value);
+  const kerf=+(mea-nom).toFixed(3);
+  $('kerf').textContent=kerf.toFixed(2)+' mm';
+  $('kerfnote').textContent= kerf>0 ? 'The beam removed '+kerf.toFixed(2)+' mm more than you drew.' : 'Measured slot is narrower than drawn — check your calipers or the file scale.';
+  const slot=+(mat+fit-kerf).toFixed(3);
+  $('slot').textContent=slot.toFixed(2)+' mm';
+  $('slotnote').textContent='Sheet edge '+mat.toFixed(2)+' mm + clearance '+fit.toFixed(2)+' mm − kerf '+kerf.toFixed(2)+' mm.';
+  const rows=[];
+  for(let i=-2;i<=2;i++){
+    const s=+(slot+i*0.05).toFixed(3);
+    const label=i===0?'Start here':(i<0?'Tighter':'Looser');
+    rows.push('<tr><td>'+s.toFixed(2)+' mm</td><td>'+label+'</td></tr>');
+  }
+  $('steps').innerHTML=rows.join('');
+}
+['nominal','measured','material','fit'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
