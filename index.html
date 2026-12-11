@@ -1215,7 +1215,10 @@
       btn.textContent = 'Get the 4 Free Patterns \u2192';
       try { if (window.turnstile && window.turnstile.reset) { window.turnstile.reset(); } } catch (e) {}
     }
-    fetch(ENDPOINT + '?email=' + encodeURIComponent(email) + '&source=home&token=' + encodeURIComponent(token), { keepalive: true })
+    var src = new URLSearchParams(location.search).get('utm_source');
+        if (!src && document.referrer) { try { src = new URL(document.referrer).hostname; } catch (e) { src = ''; } }
+        if (!src) { src = 'home'; }
+        fetch(ENDPOINT + '?email=' + encodeURIComponent(email) + '&source=' + encodeURIComponent(src) + '&token=' + encodeURIComponent(token), { keepalive: true })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (d && d.ok === true) {
