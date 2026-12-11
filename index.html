@@ -470,6 +470,28 @@
       cursor: pointer;
     }
     .lead-form button:hover { background: var(--gold-btn-hover); }
+    .gift-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .gift-list li {
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 201, 135, 0.35);
+      color: #EFE3D2;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .gift-micro {
+      font-size: 0.74rem;
+      color: #C7B8AA;
+      text-align: center;
+      margin: 0;
+    }
     .lead-note {
       font-size: 0.76rem;
       color: #C7B8AA;
@@ -657,19 +679,26 @@
   <section class="section" id="free-pattern">
     <div class="lead-box">
       <div>
-        <span class="lead-badge">Free Workshop Gift</span>
+        <span class="lead-badge">Free Gift &middot; 4 Patterns</span>
         <h2>Get 4 Free Leather EDC Patterns &mdash; PDF + SVG + DXF</h2>
         <p>
-          Four true-scale leather patterns: pocket caddy, belt flashlight sheath, folding knife slip and snap coin/key pouch. A4 and US Letter 1:1 PDFs, SVG and DXF for each, plus an 8-page guide. Enter your email and the pack unlocks right here, straight from this site.
+          Pocket caddy, belt flashlight sheath, folding knife slip and snap coin/key pouch &mdash; all four drawn at true 1:1 scale. The pack unlocks right here on this page.
         </p>
+        <ul class="gift-list">
+          <li>4 patterns</li>
+          <li>PDF &middot; A4 + US Letter</li>
+          <li>SVG + DXF</li>
+          <li>8-page guide</li>
+        </ul>
       </div>
       <div class="lead-form">
-        <form id="gift-form" novalidate>
+        <form id="gift-form">
           <label for="gift-email" class="sr-only">Email address</label>
-          <input type="email" id="gift-email" name="email" placeholder="Your email address" required autocomplete="email">
+          <input type="email" id="gift-email" name="email" placeholder="Your email address" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
           <div class="hp-field" aria-hidden="true"><label for="gift-website">Website</label><input type="text" id="gift-website" name="website" tabindex="-1" autocomplete="off"></div>
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGe3bbbw4AdKtbgt" data-theme="light" data-size="flexible" style="margin:12px 0;"></div>
-          <button type="submit" id="gift-btn">Send Me the Free Patterns &rarr;</button>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGe3bbbw4AdKtbgt" data-theme="light" data-size="flexible" data-appearance="interaction-only" style="margin:12px 0;"></div>
+          <button type="submit" id="gift-btn">Get the 4 Free Patterns &rarr;</button>
+          <p class="gift-micro">Instant download on this page. No account needed.</p>
         </form>
         <div class="lead-note" id="gift-note">Enter your email and the pack unlocks instantly, right here: 4 leather EDC designs with A4 and US Letter 1:1 PDFs, SVG and DXF files, and a guide. We also email you the link.</div>
         <div id="gift-success" hidden>
@@ -1174,6 +1203,7 @@
       note.hidden = true;
       fail.hidden = true;
       success.hidden = false;
+      try { success.scrollIntoView({behavior: 'smooth', block: 'center'}); } catch (e) {}
       return;
     }
     function showGiftFail() {
@@ -1182,7 +1212,7 @@
       success.hidden = true;
       fail.hidden = false;
       btn.disabled = false;
-      btn.textContent = 'Send Me the Free Patterns \u2192';
+      btn.textContent = 'Get the 4 Free Patterns \u2192';
       try { if (window.turnstile && window.turnstile.reset) { window.turnstile.reset(); } } catch (e) {}
     }
     fetch(ENDPOINT + '?email=' + encodeURIComponent(email) + '&source=home&token=' + encodeURIComponent(token), { keepalive: true })
@@ -1193,6 +1223,7 @@
           note.hidden = true;
           fail.hidden = true;
           success.hidden = false;
+          try { success.scrollIntoView({behavior: 'smooth', block: 'center'}); } catch (e) {}
         } else {
           showGiftFail();
         }
@@ -1234,10 +1265,10 @@
   <div class="gift-pop" id="gift-pop" role="dialog" aria-modal="true" aria-labelledby="gift-pop-title">
     <div class="gift-pop-card">
       <button type="button" class="gift-pop-close" id="gift-pop-close" aria-label="Close offer">&times;</button>
-      <span class="lead-badge">Free Workshop Gift</span>
+      <span class="lead-badge">Free Gift &middot; 4 Patterns</span>
       <h2 id="gift-pop-title">Get 4 Free Leather EDC Patterns</h2>
       <p>Pocket caddy, flashlight sheath, knife slip and coin pouch. True-scale A4 &amp; US Letter PDFs, SVG and DXF, plus a short guide. Just your email.</p>
-      <a href="#free-pattern" class="btn btn-primary" id="gift-pop-cta">Send Me the Free Patterns &rarr;</a>
+      <a href="#free-pattern" class="btn btn-primary" id="gift-pop-cta">Get the 4 Free Patterns &rarr;</a>
       <button type="button" class="gift-pop-skip" id="gift-pop-skip">No thanks, keep browsing</button>
     </div>
   </div>
