@@ -34,6 +34,7 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:brand>SolyMix</g:brand>
       <g:google_product_category>3697</g:google_product_category>
+      <g:is_bundle>yes</g:is_bundle>
       <g:shipping>
         <g:country>US</g:country>
         <g:service>Digital download</g:service>
